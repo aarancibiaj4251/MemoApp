@@ -24,7 +24,7 @@ class _MemoCreateFormState extends State<MemoCreateForm> {
     file = widget.file;
   }
 
-  _validator(String? value) {
+  validator(String? value) {
     if (value == null || value.isEmpty) {
       return 'メモを入力してください';
     }
@@ -32,16 +32,18 @@ class _MemoCreateFormState extends State<MemoCreateForm> {
   }
 
   void onPressed() async {
-    Navigator.of(context).pop();
 
     var state = _formKey.currentState;
 
     if (state!.validate()) {
-      
+      Navigator.of(context).pop();
       var first = state.fields.first;
 
-      
-      var memo = Memo(id: createUUID(), name: first.value, color: randomColor());
+      var memo = Memo(
+        id: createUUID(),
+        name: first.value,
+        color: randomColor(),
+      );
       if (file != null) {
         var bytesFile = await file!.readAsBytes();
         memo.image = bytesFile;
@@ -50,14 +52,10 @@ class _MemoCreateFormState extends State<MemoCreateForm> {
       final memoBox = Hive.box(MEMO_ENTITY);
       await memoBox.put(memo.id, memo);
       memoBox.flush();
-      
-      Navigator.pushNamed(context, '/directory', arguments: memo.id);
 
-      // If the form is valid, display a snackbar. In the real world,
-      // you'd often call a server or save the information in a database.
-      // ScaffoldMessenger.of(context).showSnackBar(
-      //   const SnackBar(content: Text('')),
-      // );
+      Navigator.pushNamed(context, '/directory', arguments: memo.id);
+    } else {
+      state.validate();
     }
   }
 
@@ -70,43 +68,39 @@ class _MemoCreateFormState extends State<MemoCreateForm> {
 
   @override
   Widget build(BuildContext context) {
-    
     return Form(
       key: _formKey,
       autovalidateMode: AutovalidateMode.onUserInteraction,
       child: Column(
         children: [
           TextFormField(
-                autofocus: true,
-                maxLength: 20,
-                decoration: InputDecoration(
-                  border: OutlineInputBorder(),
-                  labelText: 'メモを入力ください',
-              ),
-              validator: (e) => _validator(e),
+            autofocus: true,
+            maxLength: 20,
+            decoration: InputDecoration(
+              border: OutlineInputBorder(),
+              labelText: 'メモを入力ください',
             ),
+            validator: (e) => validator(e),
+          ),
           OutlinedButton(
             onPressed: () async {
-                        var choosenFile = await FilePicker.pickFile(
-                          type: FileType.image,
-                          allowedExtensions: ['jpeg', 'png'],
-                        );
-                        if (choosenFile != null) {
-                          setState(() {
-                            file = choosenFile;
-                          });
-                        }
-                      },
+              var choosenFile = await FilePicker.pickFile(
+                type: FileType.image,
+                allowedExtensions: ['jpeg', 'png'],
+              );
+              if (choosenFile != null) {
+                setState(() {
+                  file = choosenFile;
+                });
+              }
+            },
             child: Flex(
-                  direction: Axis.horizontal,
-                  children: [
-                    IconButton(
-                      icon: Icon(Icons.upload),
-                      onPressed: () => {},
-                    ),
-                    Text("イメージを検索する"),
-                  ],
-                ),
+              direction: Axis.horizontal,
+              children: [
+                IconButton(icon: Icon(Icons.upload), onPressed: () => {}),
+                Text("イメージを検索する"),
+              ],
+            ),
           ),
           validateFile(),
           Padding(

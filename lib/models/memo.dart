@@ -19,9 +19,9 @@ class Memo extends HiveObject{
   @HiveField(4)
   late Uint8List image;
   @HiveField(5)
-  final List<String> sentences;
+  late List<String> sentences;
   @HiveField(6)
   final Color color;
   
-  Memo({required this.id, required this.name, Color? color, Uint8List? image, List<String>? sentences, DateTime? createdAt, DateTime? updatedAt}) : createdAt = createdAt ?? DateTime.now(), updatedAt = updatedAt ?? DateTime.now(), image = image ?? Uint8List.fromList([]), color = color ?? Colors.blue, sentences = [];
+  Memo({required this.id, required this.name, Color? color, Uint8List? image, List<String>? sentences, DateTime? createdAt, DateTime? updatedAt}) : createdAt = createdAt ?? DateTime.now(), updatedAt = updatedAt ?? DateTime.now(), image = image ?? Uint8List.fromList([]), color = color ?? Colors.blue, sentences = sentences ?? [];
 }
