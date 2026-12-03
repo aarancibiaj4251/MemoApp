@@ -5,8 +5,8 @@ import 'package:nihongo_memo/features/memos/data/data_sources/local/memos_databa
 import 'package:nihongo_memo/hive/hive_registrar.g.dart';
 
 import 'package:nihongo_memo/features/memos/presentation/pages/memo_directory.dart';
-import 'package:nihongo_memo/pages/home.dart';
-import 'package:nihongo_memo/pages/onboarding/onboarding.dart';
+import 'package:nihongo_memo/core/pages/home.dart';
+import 'package:nihongo_memo/core/pages/onboarding/onboarding.dart';
 import 'package:nihongo_memo/core/utils/constants.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
