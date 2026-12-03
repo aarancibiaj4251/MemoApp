@@ -1,22 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
-import 'package:hive_ce/hive_ce.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:nihongo_memo/features/memos/data/models/memo.dart';
-import 'package:nihongo_memo/core/utils/constants.dart';
 import 'package:nihongo_memo/core/utils/helpers.dart';
+import 'package:nihongo_memo/features/memos/presentation/controllers/memos_controller.dart';
 
-class MemoCreateForm extends StatefulWidget {
+
+class MemoCreateForm extends ConsumerStatefulWidget {
   const MemoCreateForm({super.key, dynamic file});
   final dynamic file = null;
 
   @override
-  State<MemoCreateForm> createState() => _MemoCreateFormState();
+  ConsumerState<MemoCreateForm> createState() => _MemoCreateFormState();
 }
 
-class _MemoCreateFormState extends State<MemoCreateForm> {
+class _MemoCreateFormState extends ConsumerState<MemoCreateForm> {
   final _formKey = GlobalKey<FormState>();
   late PlatformFile? file;
+  
 
   @override
   void initState() {
@@ -29,6 +31,11 @@ class _MemoCreateFormState extends State<MemoCreateForm> {
       return 'メモを入力してください';
     }
     return null;
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
   }
 
   void onPressed() async {
@@ -49,9 +56,7 @@ class _MemoCreateFormState extends State<MemoCreateForm> {
         memo.image = bytesFile;
       }
 
-      final memoBox = Hive.box(MEMO_ENTITY);
-      await memoBox.put(memo.id, memo);
-      memoBox.flush();
+      await ref.read(memosControllerProvider).addMemo(memo.toEntity());
 
       Navigator.pushNamed(context, '/directory', arguments: memo.id);
     } else {

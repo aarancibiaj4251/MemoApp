@@ -25,6 +25,18 @@ class Memo extends HiveObject implements MemoEntity {
   
   Memo({required this.id, required this.name, Color? color, Uint8List? image, List<String>? sentences, DateTime? createdAt, DateTime? updatedAt}) : createdAt = createdAt ?? DateTime.now(), updatedAt = updatedAt ?? DateTime.now(), image = image ?? Uint8List.fromList([]), color = color ?? Colors.blue, sentences = sentences ?? [];
 
+  factory Memo.fromEntity(MemoEntity entity) {
+    return Memo(
+      id: entity.id,
+      name: entity.name,
+      createdAt: entity.createdAt,
+      updatedAt: entity.updatedAt,
+      image: entity.image,
+      sentences: entity.sentences,
+      color: entity.color,
+    );
+  }
+
   MemoEntity toEntity() {
     return MemoEntity(
       id: id,

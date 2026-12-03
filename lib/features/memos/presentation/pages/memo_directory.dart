@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
+import 'package:nihongo_memo/features/memos/presentation/controllers/memos_controller.dart';
 import 'package:nihongo_memo/features/memos/presentation/widgets/memo_card.dart';
 import 'package:nihongo_memo/features/memos/presentation/widgets/memo_sentences.dart';
 import 'package:nihongo_memo/features/memos/data/models/memo.dart';
@@ -7,13 +9,15 @@ import 'package:nihongo_memo/core/utils/constants.dart';
 import 'package:nihongo_memo/core/utils/functions.dart';
 import 'package:nihongo_memo/core/utils/helpers.dart';
 
-class MemoDirectory extends StatelessWidget {
+class MemoDirectory extends ConsumerWidget {
   const MemoDirectory({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final String memoId = ModalRoute.of(context)!.settings.arguments as String;
-    final memoBox = Hive.box(MEMO_ENTITY);
+    final memosStreamValue = ref.watch(getMemoProvider(memoId));
+    // Todo : Remove this 2 lines and use the provider instead
+    final memoBox = Hive.box(MEMO_ENTITY); 
     final memo = getMEmoById(memoId);
 
     TextEditingController controller = TextEditingController();
@@ -31,7 +35,9 @@ class MemoDirectory extends StatelessWidget {
       controller.clear();
     }
 
-    return Scaffold(
+    return memosStreamValue
+    .when(
+      data: (memo) => Scaffold(
       appBar: AppBar(
         title: Text('Learning topic', style: TextStyle(color: Colors.white)),
         backgroundColor: Colors.deepPurple,
@@ -100,6 +106,9 @@ class MemoDirectory extends StatelessWidget {
           ),)
         ],
       ),
+    ),
+      loading: () => const Center(child: CircularProgressIndicator()),
+      error: (error, stackTrace) => Center(child: Text('Error: $error')),
     );
   }
 }

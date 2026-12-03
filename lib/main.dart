@@ -1,20 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:nihongo_memo/core/common/app_theme/app_theme.dart';
+import 'package:nihongo_memo/features/memos/data/data_sources/local/memos_database.dart';
 import 'package:nihongo_memo/hive/hive_registrar.g.dart';
 
 import 'package:nihongo_memo/features/memos/presentation/pages/memo_directory.dart';
 import 'package:nihongo_memo/pages/home.dart';
 import 'package:nihongo_memo/pages/onboarding/onboarding.dart';
 import 'package:nihongo_memo/core/utils/constants.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  final MemosDatabase memosDatabase = MemosDatabase();
   await Hive.initFlutter();
   Hive.registerAdapters();
-  await Hive.openBox(MEMO_ENTITY);
+  await memosDatabase.init();
   await Hive.openBox(ON_BOARDING_ENTITY);
-  runApp(MyApp());
+  runApp(ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
