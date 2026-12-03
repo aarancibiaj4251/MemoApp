@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:hive_ce/hive_ce.dart';
 
-import 'package:nihongo_memo/models/memo.dart';
-import 'package:nihongo_memo/utils/constants.dart';
-import 'package:nihongo_memo/utils/helpers.dart';
+import 'package:nihongo_memo/features/memos/data/models/memo.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/helpers.dart';
 
 class MemoCreateForm extends StatefulWidget {
   const MemoCreateForm({super.key, dynamic file});

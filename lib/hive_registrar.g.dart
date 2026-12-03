@@ -3,7 +3,7 @@
 // Check in to version control
 
 import 'package:hive_ce/hive_ce.dart';
-import 'package:nihongo_memo/models/memo.dart';
+import 'package:nihongo_memo/features/memos/data/models/memo.dart';
 
 extension HiveRegistrar on HiveInterface {
   void registerAdapters() {

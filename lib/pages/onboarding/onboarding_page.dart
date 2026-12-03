@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
-import 'package:nihongo_memo/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key, required this.indexPage});

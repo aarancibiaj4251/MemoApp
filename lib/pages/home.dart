@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import 'package:nihongo_memo/components/memo_schedule.dart';
-import 'package:nihongo_memo/utils/constants.dart';
-import 'package:nihongo_memo/utils/functions.dart';
+import 'package:nihongo_memo/features/memos/presentation/widgets/memo_schedule.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/functions.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});

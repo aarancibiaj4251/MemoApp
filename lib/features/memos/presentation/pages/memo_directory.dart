@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import 'package:nihongo_memo/components/memo_card.dart';
-import 'package:nihongo_memo/components/memo_sentences.dart';
-import 'package:nihongo_memo/models/memo.dart';
-import 'package:nihongo_memo/utils/constants.dart';
-import 'package:nihongo_memo/utils/functions.dart';
-import 'package:nihongo_memo/utils/helpers.dart';
+import 'package:nihongo_memo/features/memos/presentation/widgets/memo_card.dart';
+import 'package:nihongo_memo/features/memos/presentation/widgets/memo_sentences.dart';
+import 'package:nihongo_memo/features/memos/data/models/memo.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/functions.dart';
+import 'package:nihongo_memo/core/utils/helpers.dart';
 
-class Directory extends StatelessWidget {
-  const Directory({super.key});
+class MemoDirectory extends StatelessWidget {
+  const MemoDirectory({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neat_and_clean_calendar/flutter_neat_and_clean_calendar.dart';
 import 'package:hive_ce_flutter/adapters.dart';
-import 'package:nihongo_memo/components/memo_create_form.dart';
-import 'package:nihongo_memo/models/memo.dart';
-import 'package:nihongo_memo/utils/constants.dart';
+import 'package:nihongo_memo/features/memos/presentation/widgets/memo_create_form.dart';
+import 'package:nihongo_memo/features/memos/data/models/memo.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
 
 Future<void> createMemoDialog(BuildContext context) async {
 

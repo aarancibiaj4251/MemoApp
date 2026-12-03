@@ -1,4 +1,4 @@
-import 'package:nihongo_memo/models/onboarding.dart';
+import 'package:nihongo_memo/features/memos/data/models/onboarding.dart';
 
 String MEMO_ENTITY = 'memos';
 String ON_BOARDING_ENTITY = 'onboarding';

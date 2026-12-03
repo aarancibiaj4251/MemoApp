@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/adapters.dart';
-import 'package:nihongo_memo/utils/constants.dart';
-import 'package:nihongo_memo/utils/functions.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/functions.dart';
 
 class MemoSentences extends StatelessWidget {
   final List<String> sentences;

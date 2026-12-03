@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_neat_and_clean_calendar/flutter_neat_and_clean_calendar.dart';
 import 'package:hive_ce/hive_ce.dart';
-import 'package:nihongo_memo/models/memo.dart';
+import 'package:nihongo_memo/features/memos/data/models/memo.dart';
 
-import 'package:nihongo_memo/utils/constants.dart';
-import 'package:nihongo_memo/utils/functions.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/functions.dart';
 
 void main() {
   runApp(MemoSchedule());

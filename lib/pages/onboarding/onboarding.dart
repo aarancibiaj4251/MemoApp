@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:nihongo_memo/pages/onboarding/onboarding_page.dart';
-import 'package:nihongo_memo/utils/constants.dart';
+import 'package:nihongo_memo/core/utils/constants.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class Onboarding extends StatefulWidget {
